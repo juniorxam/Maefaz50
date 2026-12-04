@@ -56,7 +56,7 @@ export default function Home() {
     <main className="site-shell">
       <nav className="site-nav" aria-label="Navegação principal">
         <a href="#inicio" className="brand-mark" onClick={() => setMenuOpen(false)}>
-          <span className="brand-circle">M.</span>
+          <span className="brand-circle">C.</span>
           <span>cinquenta<br /><em>voltas ao sol</em></span>
         </a>
         <button className="menu-toggle" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen(!menuOpen)}>
@@ -72,9 +72,9 @@ export default function Home() {
 
       <section className="hero-section" id="inicio">
         <div className="hero-copy reveal-up">
-          <div className="eyebrow"><span className="eyebrow-line" /> uma celebração muito especial</div>
+          <div className="eyebrow"><span className="eyebrow-line" /> Cláudia, a aniversariante</div>
           <h1>50 anos de<br /><span>luz e amor.</span></h1>
-          <p className="hero-intro">Cheguei aos 50 e quero celebrar esta data tão especial ao lado das pessoas que fazem parte da minha história. Vem brindar comigo!</p>
+          <p className="hero-intro">Eu sou a Claudineia, mas para todo mundo sou a Cláudia. Sou professora, apaixonada pela vida e quero celebrar esta data ao lado das pessoas que fazem parte da minha história.</p>
           <a href="#detalhes" className="text-link">Guarda o dia <ArrowDown size={17} /></a>
         </div>
         <div className="hero-art reveal-up delay-1">
@@ -91,7 +91,7 @@ export default function Home() {
         <div className="section-kicker">01 <span /> a história</div>
         <div className="story-grid">
           <div className="story-title"><p className="small-label">Uma mensagem minha</p><h2>Quero celebrar<br /><em>com você.</em></h2></div>
-          <div className="story-text"><Heart className="heart-icon" size={24} fill="currentColor" /><p>Chegar aos 50 é olhar para trás com gratidão e para a frente com o coração cheio de esperança.</p><p>Preparei este encontro com muito carinho e gostaria muito de ter você comigo para compartilharmos conversas, abraços e boas memórias.</p><div className="signature">com carinho,<br /><strong>eu, a aniversariante</strong></div></div>
+          <div className="story-text"><Heart className="heart-icon" size={24} fill="currentColor" /><p>Sou a Claudineia no documento, mas para a família, os amigos e tantos alunos sou a Cláudia.</p><p>Chegar aos 50 é olhar para trás com gratidão e para a frente com o coração cheio de esperança. Preparei este encontro com muito carinho e gostaria muito de ter você comigo.</p><div className="signature">com carinho,<br /><strong>Cláudia, a professora</strong></div></div>
         </div>
       </section>
 
@@ -126,7 +126,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="site-footer"><div className="footer-mark">M.<span>50</span></div><p>Feito com amor para celebrar<br />uma vida muito bonita.</p><a href="#inicio" aria-label="Voltar ao início"><ArrowUp size={17} /></a></footer>
+      <footer className="site-footer"><div className="footer-mark">C.<span>50</span></div><p>Feito com amor para celebrar<br />uma vida muito bonita.</p><a href="#inicio" aria-label="Voltar ao início"><ArrowUp size={17} /></a></footer>
     </main>
   );
 }
