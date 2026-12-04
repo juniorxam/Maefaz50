@@ -10,7 +10,7 @@ Site público, responsivo e acolhedor para a aniversariante convidar amigos e fa
 - Backend Express/tRPC com uma procedure pública `rsvp.submit` para validar e guardar inscrições.
 - Drizzle/MySQL com tabela `rsvps`, mantendo a tabela `users` original do starter para compatibilidade.
 - Os dados do formulário são: nome, contacto, número de acompanhantes e observações. A resposta devolve uma mensagem de confirmação para o convidado.
-- Fotografias temporárias de ambiente serão usadas apenas como placeholders visuais até a família fornecer os retratos reais; a galeria ficará estruturada para a substituição direta das URLs.
+- A galeria usa agora 13 fotografias reais recebidas em arquivo compactado; a captura de ecrã encontrada no ZIP foi excluída e as imagens foram otimizadas para carregamento web sem alterar os originais.
 - O projeto será executado em `PORT=3000`, validado com `pnpm check`, `pnpm build` e pedidos HTTP ao preview. Depois será guardado no Git canónico e ligado ao GitHub/Vercel quando as integrações estiverem disponíveis.
 
 ## Direção visual escolhida

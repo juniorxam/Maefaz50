@@ -2,25 +2,35 @@ import { FormEvent, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, CalendarDays, Check, Clock3, Heart, MapPin, Menu, Sparkles, X } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
-const temporaryPhotos = [
+const familyPhotos = [
   {
-    src: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85",
-    alt: "Luzes quentes numa celebração",
-    label: "Para guardar",
+    src: "/photos/mae-01.jpg",
+    alt: "A aniversariante num momento descontraído",
+    label: "Um dia feliz",
     className: "photo-tall",
   },
   {
-    src: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=1200&q=85",
-    alt: "Flores amarelas ao sol",
-    label: "Dias luminosos",
+    src: "/photos/mae-02.jpg",
+    alt: "A aniversariante a sorrir com uma blusa amarela",
+    label: "A minha cor",
     className: "photo-wide",
   },
   {
-    src: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85",
-    alt: "Flores num jardim",
+    src: "/photos/mae-03.jpg",
+    alt: "Retrato da aniversariante ao ar livre",
     label: "Sempre a florescer",
     className: "photo-square",
   },
+  { src: "/photos/mae-04.jpg", alt: "Retrato sorridente da aniversariante", label: "Boas memórias", className: "photo-tall" },
+  { src: "/photos/mae-05.jpg", alt: "A aniversariante num momento especial", label: "Com carinho", className: "photo-wide" },
+  { src: "/photos/mae-06.jpg", alt: "A aniversariante a sorrir", label: "Um sorriso", className: "photo-square" },
+  { src: "/photos/mae-07.jpg", alt: "A aniversariante junto à natureza", label: "Dias leves", className: "photo-tall" },
+  { src: "/photos/mae-08.jpg", alt: "A aniversariante num passeio", label: "A aproveitar a vida", className: "photo-wide" },
+  { src: "/photos/mae-09.jpg", alt: "A aniversariante com chapéu", label: "Do meu jeito", className: "photo-square" },
+  { src: "/photos/mae-10.jpg", alt: "Retrato da aniversariante", label: "Momentos que ficam", className: "photo-tall" },
+  { src: "/photos/mae-11.jpg", alt: "A aniversariante junto ao mar", label: "Mais uma história", className: "photo-wide" },
+  { src: "/photos/mae-12.jpg", alt: "A aniversariante num dia de sol", label: "Luz", className: "photo-square" },
+  { src: "/photos/mae-13.jpg", alt: "A aniversariante a sorrir ao ar livre", label: "Até aqui", className: "photo-tall" },
 ];
 
 export default function Home() {
@@ -75,7 +85,7 @@ export default function Home() {
         </div>
         <div className="hero-art reveal-up delay-1">
           <div className="hero-photo-wrap">
-            <div className="hero-photo" role="img" aria-label="Espaço reservado para uma fotografia da aniversariante" />
+            <div className="hero-photo" role="img" aria-label="Fotografia da aniversariante" style={{ backgroundImage: "linear-gradient(145deg, rgba(255,255,255,.06), rgba(63,46,11,.18)), url('/photos/mae-02.jpg')" }} />
             <div className="hero-stamp"><span>25</span><small>dez.</small><b>2026</b></div>
           </div>
           <div className="hero-note"><Sparkles size={15} /> a nossa estrela</div>
@@ -92,9 +102,9 @@ export default function Home() {
       </section>
 
       <section className="memories-section section-wrap" id="memorias">
-        <div className="section-heading"><div><div className="section-kicker">02 <span /> memórias</div><h2>Pequenos momentos,<br /><em>grandes histórias.</em></h2></div><p className="temporary-note">As imagens abaixo são temporárias.<br />Substitui-as pelas vossas fotografias.</p></div>
+        <div className="section-heading"><div><div className="section-kicker">02 <span /> memórias</div><h2>Pequenos momentos,<br /><em>grandes histórias.</em></h2></div><p className="temporary-note">Algumas das minhas memórias<br />para celebrar este dia contigo.</p></div>
         <div className="memory-grid">
-          {temporaryPhotos.map((photo) => <figure className={`memory-card ${photo.className}`} key={photo.src}><img src={photo.src} alt={photo.alt} /><figcaption>{photo.label} <span>✦</span></figcaption></figure>)}
+          {familyPhotos.map((photo) => <figure className={`memory-card ${photo.className}`} key={photo.src}><img src={photo.src} alt={photo.alt} /><figcaption>{photo.label} <span>✦</span></figcaption></figure>)}
         </div>
       </section>
 

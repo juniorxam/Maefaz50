@@ -1,7 +1,7 @@
 # Entregas do convite de 50 anos
 
 - [ ] Criar uma página inicial de convite, escrita como se fosse a própria aniversariante a convidar, com destaque visual para os seus 50 anos e a data de 25 de dezembro de 2026, com uma experiência responsiva para telemóvel e computador.
-- [ ] Apresentar uma galeria de fotografias da aniversariante com composição visual cuidada e estrutura simples para substituir as imagens temporárias por fotografias reais.
+- [x] Apresentar uma galeria de fotografias da aniversariante com composição visual cuidada usando 13 fotografias reais recebidas; excluir a captura de ecrã e manter os originais intactos.
 - [ ] Incluir uma mensagem pessoal de celebração e homenagem à aniversariante, usando tom íntimo, elegante e acolhedor.
 - [ ] Exibir as informações confirmadas da festa: 25 de dezembro de 2026, a partir das 12h00, na casa dela, em 407 Norte, Alameda 9, Lote 3, QC 01.
 - [ ] Disponibilizar um formulário público de confirmação de presença para amigos e familiares, sem obrigar a criar conta.
