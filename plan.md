@@ -2,7 +2,7 @@
 
 ## Produto
 
-Site público, responsivo e acolhedor para a aniversariante convidar amigos e familiares para os seus 50 anos no dia 25 de dezembro de 2026, a partir das 12h00, na sua casa — 407 Norte, Alameda 9, Lote 3, QC 01. A experiência deve funcionar como convite digital escrito em primeira pessoa, criar emoção através de memórias fotográficas, informar os convidados e recolher confirmações de presença sem exigir conta.
+Site público, responsivo e acolhedor para a aniversariante convidar amigos e familiares para os seus 50 anos no dia 25 de dezembro de 2026, a partir das 12h00, na sua casa — 407 Norte, Alameda 9, Lote 3, QC 01. A experiência deve funcionar como convite digital em português brasileiro, escrito em primeira pessoa, criar emoção através de memórias fotográficas, informar os convidados e recolher confirmações de presença sem exigir conta.
 
 ## Implementação
 

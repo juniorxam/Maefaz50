@@ -36,7 +36,7 @@ export default function Home() {
       setSubmitted(true);
       setFormError("");
     },
-    onError: () => setFormError("Não foi possível guardar agora. Tenta novamente dentro de instantes."),
+    onError: () => setFormError("Não foi possível salvar agora. Tente novamente em instantes."),
   });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -90,20 +90,20 @@ export default function Home() {
       <section className="story-section section-wrap" id="historia">
         <div className="section-kicker">01 <span /> a história</div>
         <div className="story-grid">
-          <div className="story-title"><p className="small-label">Uma mensagem minha</p><h2>Quero celebrar<br /><em>contigo.</em></h2></div>
-          <div className="story-text"><Heart className="heart-icon" size={24} fill="currentColor" /><p>Chegar aos 50 é olhar para trás com gratidão e para a frente com o coração cheio de esperança.</p><p>Preparei este encontro com muito carinho e gostava muito de ter-te comigo para partilharmos conversas, abraços e boas memórias.</p><div className="signature">com carinho,<br /><strong>eu, a aniversariante</strong></div></div>
+          <div className="story-title"><p className="small-label">Uma mensagem minha</p><h2>Quero celebrar<br /><em>com você.</em></h2></div>
+          <div className="story-text"><Heart className="heart-icon" size={24} fill="currentColor" /><p>Chegar aos 50 é olhar para trás com gratidão e para a frente com o coração cheio de esperança.</p><p>Preparei este encontro com muito carinho e gostaria muito de ter você comigo para compartilharmos conversas, abraços e boas memórias.</p><div className="signature">com carinho,<br /><strong>eu, a aniversariante</strong></div></div>
         </div>
       </section>
 
       <section className="memories-section section-wrap" id="memorias">
-        <div className="section-heading"><div><div className="section-kicker">02 <span /> memórias</div><h2>Pequenos momentos,<br /><em>grandes histórias.</em></h2></div><p className="temporary-note">Algumas das minhas memórias<br />para celebrar este dia contigo.</p></div>
+        <div className="section-heading"><div><div className="section-kicker">02 <span /> memórias</div><h2>Pequenos momentos,<br /><em>grandes histórias.</em></h2></div><p className="temporary-note">Algumas das minhas memórias<br />para celebrar este dia com você.</p></div>
         <div className="memory-grid">
           {familyPhotos.map((photo) => <figure className={`memory-card ${photo.className}`} key={photo.src}><img src={photo.src} alt={photo.alt} /><figcaption>{photo.label} <span>✦</span></figcaption></figure>)}
         </div>
       </section>
 
       <section className="details-section section-wrap" id="detalhes">
-        <div className="details-intro"><div className="section-kicker">03 <span /> o encontro</div><h2>Guarda<br /><em>o dia.</em></h2><p>Veste o teu melhor sorriso e vem celebrar comigo em casa. Vou estar à tua espera!</p></div>
+        <div className="details-intro"><div className="section-kicker">03 <span /> o encontro</div><h2>Guarde<br /><em>o dia.</em></h2><p>Vista o seu melhor sorriso e venha celebrar comigo em casa. Vou estar esperando você!</p></div>
         <div className="details-card">
           <div className="detail-row"><CalendarDays size={22} /><div><span>quando</span><strong>25 de dezembro de 2026</strong></div></div>
           <div className="detail-row"><Clock3 size={22} /><div><span>a partir de</span><strong>12h00</strong></div></div>
@@ -113,15 +113,15 @@ export default function Home() {
       </section>
 
       <section className="rsvp-section section-wrap" id="presenca">
-        <div className="rsvp-heading"><div className="section-kicker">04 <span /> confirma a tua presença</div><h2>Vens<br /><em>brindar comigo?</em></h2><p>Responde até 10 de dezembro para eu conseguir preparar tudo com muito carinho.</p></div>
+        <div className="rsvp-heading"><div className="section-kicker">04 <span /> confirme sua presença</div><h2>Você vem<br /><em>brindar comigo?</em></h2><p>Responda até 10 de dezembro para eu conseguir preparar tudo com muito carinho.</p></div>
         <div className="rsvp-form-card">
-          {submitted ? <div className="success-state"><div className="success-icon"><Check size={28} /></div><p className="small-label">está confirmado</p><h3>Que alegria<br /><em>contar contigo.</em></h3><p>A tua presença ficou guardada. Vai ser muito especial celebrar este dia juntos.</p><button className="outline-button" onClick={() => setSubmitted(false)}>Enviar outra resposta</button></div> : <form onSubmit={handleSubmit}>
+          {submitted ? <div className="success-state"><div className="success-icon"><Check size={28} /></div><p className="small-label">está confirmado</p><h3>Que alegria<br /><em>ter você conosco.</em></h3><p>Sua presença foi salva. Vai ser muito especial celebrar este dia juntos.</p><button className="outline-button" onClick={() => setSubmitted(false)}>Enviar outra resposta</button></div> : <form onSubmit={handleSubmit}>
             <label>o teu nome<input name="name" placeholder="Como te devemos chamar?" required minLength={2} /></label>
-            <label>contacto<input name="contact" placeholder="Telemóvel ou email" required /></label>
-            <label>quantas pessoas vêm contigo?<select name="companions" defaultValue="0"><option value="0">Só eu</option><option value="1">Eu + 1 pessoa</option><option value="2">Eu + 2 pessoas</option><option value="3">Eu + 3 pessoas</option><option value="4">Eu + 4 pessoas</option></select></label>
+            <label>contato<input name="contact" placeholder="Celular ou e-mail" required /></label>
+            <label>quantas pessoas vêm com você?<select name="companions" defaultValue="0"><option value="0">Só eu</option><option value="1">Eu + 1 pessoa</option><option value="2">Eu + 2 pessoas</option><option value="3">Eu + 3 pessoas</option><option value="4">Eu + 4 pessoas</option></select></label>
             <label>uma nota para a família <span className="optional">opcional</span><textarea name="notes" placeholder="Uma mensagem, uma necessidade especial..." rows={3} /></label>
             {formError && <p className="form-error" role="alert">{formError}</p>}
-            <button type="submit" className="submit-button" disabled={submitRsvp.isPending}>{submitRsvp.isPending ? "A guardar..." : "Confirmar presença"}<ArrowUpRight size={17} /></button>
+            <button type="submit" className="submit-button" disabled={submitRsvp.isPending}>{submitRsvp.isPending ? "Salvando..." : "Confirmar presença"}<ArrowUpRight size={17} /></button>
           </form>}
         </div>
       </section>
