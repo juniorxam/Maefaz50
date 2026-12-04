@@ -70,7 +70,7 @@ export default function Home() {
         <div className="hero-copy reveal-up">
           <div className="eyebrow"><span className="eyebrow-line" /> uma celebração muito especial</div>
           <h1>50 anos de<br /><span>luz e amor.</span></h1>
-          <p className="hero-intro">Uma vida inteira de histórias merece uma noite para as celebrar. Junta-te a nós para brindar à mulher que torna todos os dias mais bonitos.</p>
+          <p className="hero-intro">Cheguei aos 50 e quero celebrar esta data tão especial ao lado das pessoas que fazem parte da minha história. Vem brindar comigo!</p>
           <a href="#detalhes" className="text-link">Guarda o dia <ArrowDown size={17} /></a>
         </div>
         <div className="hero-art reveal-up delay-1">
@@ -86,8 +86,8 @@ export default function Home() {
       <section className="story-section section-wrap" id="historia">
         <div className="section-kicker">01 <span /> a história</div>
         <div className="story-grid">
-          <div className="story-title"><p className="small-label">Uma homenagem a</p><h2>Quem faz<br /><em>tudo</em> florescer.</h2></div>
-          <div className="story-text"><Heart className="heart-icon" size={24} fill="currentColor" /><p>Há pessoas que são casa. Que sabem o nome de todos os nossos silêncios, que transformam um almoço numa festa e um dia difícil num abraço.</p><p>Este convite é para celebrar a nossa mãe — a sua coragem, o seu riso e a forma bonita como espalha amor por onde passa.</p><div className="signature">com amor,<br /><strong>a família</strong></div></div>
+          <div className="story-title"><p className="small-label">Uma mensagem minha</p><h2>Quero celebrar<br /><em>contigo.</em></h2></div>
+          <div className="story-text"><Heart className="heart-icon" size={24} fill="currentColor" /><p>Chegar aos 50 é olhar para trás com gratidão e para a frente com o coração cheio de esperança.</p><p>Preparei este encontro com muito carinho e gostava muito de ter-te comigo para partilharmos conversas, abraços e boas memórias.</p><div className="signature">com carinho,<br /><strong>eu, a aniversariante</strong></div></div>
         </div>
       </section>
 
@@ -99,17 +99,17 @@ export default function Home() {
       </section>
 
       <section className="details-section section-wrap" id="detalhes">
-        <div className="details-intro"><div className="section-kicker">03 <span /> o encontro</div><h2>Guarda<br /><em>o dia.</em></h2><p>Veste o teu melhor sorriso. O resto, deixamos para a magia da noite.</p></div>
+        <div className="details-intro"><div className="section-kicker">03 <span /> o encontro</div><h2>Guarda<br /><em>o dia.</em></h2><p>Veste o teu melhor sorriso e vem celebrar comigo em casa. Vou estar à tua espera!</p></div>
         <div className="details-card">
           <div className="detail-row"><CalendarDays size={22} /><div><span>quando</span><strong>25 de dezembro de 2026</strong></div></div>
-          <div className="detail-row"><Clock3 size={22} /><div><span>a que horas</span><strong>Horário a confirmar</strong></div></div>
-          <div className="detail-row"><MapPin size={22} /><div><span>onde</span><strong>Local a confirmar</strong></div></div>
-          <div className="details-card-note">Os últimos detalhes serão partilhados muito em breve.<br />Por agora, só precisas de reservar a data.</div>
+          <div className="detail-row"><Clock3 size={22} /><div><span>a partir de</span><strong>12h00</strong></div></div>
+          <div className="detail-row"><MapPin size={22} /><div><span>onde</span><strong>Na minha casa</strong></div></div>
+          <div className="details-card-note">407 Norte, Alameda 9, Lote 3,<br />QC 01. Espero por ti!</div>
         </div>
       </section>
 
       <section className="rsvp-section section-wrap" id="presenca">
-        <div className="rsvp-heading"><div className="section-kicker">04 <span /> confirma a tua presença</div><h2>Vens<br /><em>brindar connosco?</em></h2><p>Responde até 10 de dezembro para ajudarmos a preparar tudo com carinho.</p></div>
+        <div className="rsvp-heading"><div className="section-kicker">04 <span /> confirma a tua presença</div><h2>Vens<br /><em>brindar comigo?</em></h2><p>Responde até 10 de dezembro para eu conseguir preparar tudo com muito carinho.</p></div>
         <div className="rsvp-form-card">
           {submitted ? <div className="success-state"><div className="success-icon"><Check size={28} /></div><p className="small-label">está confirmado</p><h3>Que alegria<br /><em>contar contigo.</em></h3><p>A tua presença ficou guardada. Vai ser muito especial celebrar este dia juntos.</p><button className="outline-button" onClick={() => setSubmitted(false)}>Enviar outra resposta</button></div> : <form onSubmit={handleSubmit}>
             <label>o teu nome<input name="name" placeholder="Como te devemos chamar?" required minLength={2} /></label>
