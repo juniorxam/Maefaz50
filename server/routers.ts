@@ -2,6 +2,8 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
+import { createRsvp } from "./db";
+import { z } from "zod";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -15,6 +17,31 @@ export const appRouter = router({
         success: true,
       } as const;
     }),
+  }),
+
+  rsvp: router({
+    submit: publicProcedure
+      .input(
+        z.object({
+          name: z.string().trim().min(2).max(160),
+          contact: z.string().trim().min(3).max(160),
+          companions: z.number().int().min(0).max(10),
+          notes: z.string().trim().max(1000).optional(),
+        }),
+      )
+      .mutation(async ({ input }) => {
+        await createRsvp({
+          name: input.name,
+          contact: input.contact,
+          companions: input.companions,
+          notes: input.notes || null,
+        });
+
+        return {
+          success: true,
+          message: "A tua presença ficou guardada. Vai ser muito especial celebrar contigo!",
+        } as const;
+      }),
   }),
 
   // TODO: add feature routers here, e.g.

@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertRsvp, InsertUser, rsvps, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -133,4 +133,17 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function createRsvp(input: InsertRsvp) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database is not available");
+  }
+
+  const result = await db.insert(rsvps).values(input);
+  const id = Number(result[0].insertId);
+  const saved = await db.select().from(rsvps).where(eq(rsvps.id, id)).limit(1);
+  if (!saved[0]) {
+    throw new Error("Could not read saved RSVP");
+  }
+  return saved[0];
+}
