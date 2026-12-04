@@ -32,7 +32,7 @@ h1 span, h2 em, h3 em { color: var(--sun-dark); font-style: italic; }
 .text-link { align-items: center; border-bottom: 1px solid var(--ink); display: inline-flex; font-size: 11px; font-weight: 700; gap: 10px; letter-spacing: .16em; padding-bottom: 8px; text-transform: uppercase; }
 .hero-art { left: 57%; position: absolute; top: 82px; width: min(36vw, 445px); }
 .hero-photo-wrap { background: var(--sun); padding: 16px 16px 58px; position: relative; transform: rotate(3deg); }
-.hero-photo { background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(63,46,11,.3)), radial-gradient(circle at 35% 35%, #fff2b0 0 4%, transparent 5%), linear-gradient(135deg, #dcb647, #635a36 48%, #a8791b); height: min(43vw, 490px); min-height: 370px; }
+.hero-photo { display: block; height: min(43vw, 490px); min-height: 370px; object-fit: cover; object-position: center 28%; width: 100%; }
 .hero-stamp { align-items: center; background: var(--cream); border: 1px solid var(--ink); border-radius: 50%; bottom: 19px; display: flex; flex-direction: column; height: 78px; justify-content: center; line-height: .8; position: absolute; right: 29px; text-align: center; transform: rotate(-9deg); width: 78px; }
 .hero-stamp span { font: 600 30px 'Cormorant Garamond'; }.hero-stamp small { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }.hero-stamp b { font-size: 8px; letter-spacing: .12em; }
 .hero-note { align-items: center; display: flex; font-family: 'Cormorant Garamond'; font-size: 19px; font-style: italic; gap: 8px; margin-left: 12px; margin-top: 17px; }

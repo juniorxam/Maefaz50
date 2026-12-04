@@ -79,7 +79,7 @@ export default function Home() {
         </div>
         <div className="hero-art reveal-up delay-1">
           <div className="hero-photo-wrap">
-            <div className="hero-photo" role="img" aria-label="Fotografia da aniversariante" style={{ backgroundImage: "linear-gradient(145deg, rgba(255,255,255,.06), rgba(63,46,11,.18)), url('/photos/mae-02.jpg')" }} />
+            <img className="hero-photo" src="/photos/mae-02.jpg" alt="A aniversariante a sorrir com a sua blusa amarela" />
             <div className="hero-stamp"><span>25</span><small>dez.</small><b>2026</b></div>
           </div>
           <div className="hero-note"><Sparkles size={15} /> a nossa estrela</div>
