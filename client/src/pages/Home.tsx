@@ -4,12 +4,6 @@ import { trpc } from "@/lib/trpc";
 
 const familyPhotos = [
   {
-    src: "/photos/mae-01.jpg",
-    alt: "A aniversariante num momento descontraído",
-    label: "Um dia feliz",
-    className: "photo-tall",
-  },
-  {
     src: "/photos/mae-02.jpg",
     alt: "A aniversariante a sorrir com uma blusa amarela",
     label: "A minha cor",
