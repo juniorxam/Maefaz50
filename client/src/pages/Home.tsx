@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, CalendarDays, Check, Clock3, Heart, MapPin, Menu, Sparkles, X } from "lucide-react";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import { trpc } from "@/lib/trpc";
@@ -63,6 +63,19 @@ const familyPhotos = [
 ];
 
 export default function Home() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicError, setMusicError] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => { audioRef.current?.play().catch(() => {}); }, 3000);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const toggleMusic = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) { audio.pause(); return; }
+    try { await audio.play(); setMusicError(false); } catch { setMusicError(true); }
+  };
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
@@ -89,18 +102,13 @@ export default function Home() {
 
   return (
     <main className="site-shell">
-      <aside className="invitation-music" aria-label="Música do convite">
-        <label htmlFor="invitation-audio">Nossa trilha · What Is Love</label>
-        <audio id="invitation-audio" controls loop preload="none" aria-label="Tocar What Is Love, de Haddaway">
-          <source src="/audio/what-is-love.mp3" type="audio/mpeg" />
-          Seu navegador não oferece reprodução de áudio.
-        </audio>
-      </aside>
+      <audio ref={audioRef} loop preload="metadata" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)}><source src="/audio/what-is-love.mp3" type="audio/mpeg" /></audio>
       <nav className="site-nav" aria-label="Navegação principal">
         <a href="#inicio" className="brand-mark" onClick={() => setMenuOpen(false)}>
           <span className="brand-circle">C.</span>
           <span>cinquenta<br /><em>voltas ao sol</em></span>
         </a>
+        <button className="music-toggle" type="button" onClick={toggleMusic} aria-pressed={musicPlaying}>{musicPlaying ? "Pausar música" : "Tocar música"}</button>
         <button className="menu-toggle" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -112,21 +120,17 @@ export default function Home() {
         </div>
       </nav>
 
-      <section className="hero-section" id="inicio">
-        <div className="hero-copy reveal-up">
-          <div className="eyebrow"><span className="eyebrow-line" /> Cláudia, a aniversariante</div>
-          <h1>50 anos de<br /><span>luz e amor.</span></h1>
-          <p className="hero-intro">Eu sou a Claudineia, mas para todo mundo sou a Cláudia. Sou professora, apaixonada pela vida e quero celebrar esta data ao lado das pessoas que fazem parte da minha história.</p>
-          <a href="#detalhes" className="text-link">Guarda o dia <ArrowDown size={17} /></a>
+      <section className="compact-invitation" id="inicio" aria-label="Convite de aniversário da Cláudia">
+        <div className="invitation-portrait"><img src="/photos/mae-25.jpg" alt="Cláudia sorrindo na água, de chapéu e óculos amarelos, segurando uma taça azul" fetchPriority="high" /><span>50 voltas ao sol</span></div>
+        <div className="invitation-copy">
+          <p className="invitation-eyebrow">Você é meu convidado especial</p>
+          <h1>Cláudia faz <em>50!</em></h1>
+          <p className="invitation-welcome">Vamos celebrar a vida juntos!</p>
+          <div className="invitation-facts"><div><CalendarDays size={18} /><strong>25 de dezembro de 2026</strong></div><div><Clock3 size={18} /><strong>A partir das 12h</strong></div><div><MapPin size={18} /><p><strong>Na minha casa</strong><span>407 Norte, Alameda 9, Lote 3, QC 01</span></p></div></div>
+          <a href="#presenca" className="invitation-confirm">Confirmar minha presença</a>
+          <p className="invitation-deadline">Confirme até 10 de dezembro · Espero você!</p>
+          {musicError && <p role="status">Não foi possível tocar agora. Toque em “Tocar música” para tentar novamente.</p>}
         </div>
-        <div className="hero-art reveal-up delay-1">
-          <div className="hero-photo-wrap">
-            <img className="hero-photo" src="/photos/mae-25.jpg" alt="Cláudia sorrindo na água, de chapéu e óculos amarelos, segurando uma taça azul" />
-            <div className="hero-stamp"><span>25</span><small>dez.</small><b>2026</b></div>
-          </div>
-          <div className="hero-note"><Sparkles size={15} /> a nossa estrela</div>
-        </div>
-        <div className="hero-footer"><span>25.12.2026</span><span className="footer-rule" /><span>com todo o nosso carinho</span></div>
       </section>
 
       <section className="story-section section-wrap" id="historia">
@@ -170,7 +174,6 @@ export default function Home() {
     </main>
   );
 }
-
 
 
 

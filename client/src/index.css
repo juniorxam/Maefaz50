@@ -79,4 +79,30 @@ h1 span, h2 em, h3 em { color: var(--sun-dark); font-style: italic; }
 .invitation-music { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 20px; padding: 10px 16px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .invitation-music label { font-size: 14px; }
 .invitation-music audio { display: block; width: min(100%, 300px); height: 40px; }
-
+.music-toggle { margin-left: auto; margin-right: 20px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 24px; padding: 10px 14px; min-height: 44px; font-size: 14px; }
+.compact-invitation { max-width: 1040px; margin: 22px auto 64px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; background: var(--paper); border: 1px solid var(--line); }
+.invitation-portrait { position: relative; background: var(--sun); padding: 10px; }
+.invitation-portrait img { display: block; width: 100%; height: min(64vh, 540px); object-fit: contain; }
+.invitation-portrait > span { display: block; text-align: center; font: italic 24px 'Cormorant Garamond', serif; padding: 8px 0 0; }
+.invitation-eyebrow { font-size: 14px; margin: 0 0 12px; color: var(--muted); }
+.invitation-copy h1 { font-size: clamp(40px, 5vw, 66px); line-height: 1; letter-spacing: -.04em; }
+.invitation-copy h1 em { color: var(--sun-dark); }
+.invitation-welcome { font-size: 16px; margin: 14px 0 22px; }
+.invitation-facts { display: grid; gap: 16px; margin: 20px 0 26px; }
+.invitation-facts > div { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 1.4; }
+.invitation-facts svg { flex-shrink: 0; margin-top: 2px; }
+.invitation-facts p { margin: 0; }
+.invitation-facts span { display: block; margin-top: 3px; font-size: 14px; }
+.invitation-confirm { display: block; background: var(--sun); text-align: center; padding: 14px 12px; font-size: 16px; font-weight: 600; }
+.invitation-deadline { text-align: center; font-size: 14px; line-height: 1.4; margin: 12px 0 0; }
+@media (max-width: 760px) {
+ .site-nav { padding: 10px 5vw; gap: 8px; }
+ .brand-mark { font-size: 12px; gap: 6px; }.brand-mark em { font-size: 12px; }.brand-circle { width: 32px; height: 32px; }
+ .music-toggle { margin-right: 0; font-size: 12px; padding: 8px 10px; }
+ .menu-toggle { padding: 10px 4px; }.nav-links { top: 64px; }
+ .compact-invitation { display: flex; flex-direction: column; gap: 12px; margin: 0 4vw 32px; padding: 12px; }
+ .invitation-portrait { width: 100%; padding: 6px; }.invitation-portrait img { height: clamp(180px, 30svh, 280px); }.invitation-portrait > span { font-size: 18px; padding-top: 3px; }
+ .invitation-copy { width: 100%; }.invitation-eyebrow { font-size: 12px; text-align: center; margin: 0 0 5px; }.invitation-copy h1 { font-size: 42px; text-align: center; }
+ .invitation-welcome { text-align: center; margin: 7px 0 12px; font-size: 14px; }
+ .invitation-facts { gap: 8px; margin: 12px 0 14px; }.invitation-facts > div { font-size: 14px; }.invitation-facts span { font-size: 14px; }.invitation-confirm { padding: 12px; font-size: 14px; }.invitation-deadline { margin-top: 8px; font-size: 12px; }
+}
