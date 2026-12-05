@@ -106,3 +106,9 @@ h1 span, h2 em, h3 em { color: var(--sun-dark); font-style: italic; }
  .invitation-welcome { text-align: center; margin: 7px 0 12px; font-size: 14px; }
  .invitation-facts { gap: 8px; margin: 12px 0 14px; }.invitation-facts > div { font-size: 14px; }.invitation-facts span { font-size: 14px; }.invitation-confirm { padding: 12px; font-size: 14px; }.invitation-deadline { margin-top: 8px; font-size: 12px; }
 }
+/* Let the invitation portrait fill its frame without cropping. */
+.invitation-portrait img { height: auto; max-height: none; width: 100%; }
+@media (max-width: 760px) {
+ .invitation-portrait { padding: 4px; }
+ .invitation-portrait img { height: auto; max-height: none; width: 100%; }
+}
