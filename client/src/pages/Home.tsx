@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, CalendarDays, Check, Clock3, Heart, MapPin, Menu, Sparkles, X } from "lucide-react";
+import PhotoCarousel from "@/components/PhotoCarousel";
 import { trpc } from "@/lib/trpc";
 
 const familyPhotos = [
@@ -29,6 +30,36 @@ const familyPhotos = [
   { src: "/photos/mae-15.jpg", alt: "Retrato de Cláudia sorrindo com colar dourado", label: "Meu melhor sorriso", className: "photo-tall" },
   { src: "/photos/mae-16.jpg", alt: "Cláudia de chapéu na praia", label: "Sol e boas memórias", className: "photo-tall" },
   { src: "/photos/mae-17.jpg", alt: "Cláudia acompanhada em um passeio ao ar livre", label: "Juntas, com amor", className: "photo-tall" },
+  { src: "/photos/mae-18.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-19.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-20.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-21.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-22.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-23.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-24.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-25.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-26.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-27.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-28.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-29.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-30.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-31.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-32.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-33.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-34.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-35.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-36.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-37.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-38.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-39.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-40.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-41.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-42.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-43.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-44.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-45.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-46.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-47.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
 ];
 
 export default function Home() {
@@ -101,9 +132,7 @@ export default function Home() {
 
       <section className="memories-section section-wrap" id="memorias">
         <div className="section-heading"><div><div className="section-kicker">02 <span /> memórias</div><h2>Pequenos momentos,<br /><em>grandes histórias.</em></h2></div><p className="temporary-note">Algumas das minhas memórias<br />para celebrar este dia com você.</p></div>
-        <div className="memory-grid">
-          {familyPhotos.map((photo) => <figure className={`memory-card ${photo.className}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /><figcaption>{photo.label} <span>✦</span></figcaption></figure>)}
-        </div>
+        <PhotoCarousel photos={familyPhotos} />
       </section>
 
       <section className="details-section section-wrap" id="detalhes">
