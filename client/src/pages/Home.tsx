@@ -82,6 +82,7 @@ export default function Home() {
     try { await audio.play(); setMusicError(false); } catch { setMusicError(true); }
   };
   const [menuOpen, setMenuOpen] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
   const submitRsvp = trpc.rsvp.submit.useMutation({
@@ -89,7 +90,7 @@ export default function Home() {
       setSubmitted(true);
       setFormError("");
     },
-    onError: () => setFormError("Não foi possível salvar agora. Tente novamente em instantes."),
+    onError: () => setFormError("Não foi possível salvar no site. Você ainda pode enviar sua confirmação pelo WhatsApp abaixo."),
   });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -97,6 +98,22 @@ export default function Home() {
     setFormError("");
     const form = new FormData(event.currentTarget);
     const companionsValue = Number(form.get("companions") ?? 0);
+    const name = String(form.get("name") ?? "").trim();
+    const contact = String(form.get("contact") ?? "").trim();
+    const notes = String(form.get("notes") ?? "").trim();
+    const companions = Number.isFinite(companionsValue) ? companionsValue : 0;
+    const message = [
+      "Olá, Cláudia! Quero confirmar minha presença nos seus 50 anos, no dia 25/12/2026, a partir das 12h. 🎉",
+      "Nome: " + name,
+      "Meu WhatsApp: " + contact,
+      "Acompanhantes: " + companions,
+      "Total de pessoas: " + (companions + 1),
+      notes ? "Mensagem: " + notes : "",
+    ].filter(Boolean).join("\n");
+    const url = "https://wa.me/556384425621?text=" + encodeURIComponent(message);
+    setWhatsappUrl(url);
+    setSubmitted(true);
+    window.open(url, "_blank", "noopener,noreferrer");
     submitRsvp.mutate({
       name: String(form.get("name") ?? ""),
       contact: String(form.get("contact") ?? ""),
@@ -174,13 +191,13 @@ export default function Home() {
       <section className="rsvp-section section-wrap" id="presenca">
         <div className="rsvp-heading"><div className="section-kicker">04 <span /> confirme sua presença</div><h2>Você vem<br /><em>brindar comigo?</em></h2><p>Responda até 10 de dezembro para eu conseguir preparar tudo com muito carinho.</p></div>
         <div className="rsvp-form-card">
-          {submitted ? <div className="success-state"><div className="success-icon"><Check size={28} /></div><p className="small-label">está confirmado</p><h3>Que alegria<br /><em>ter você conosco.</em></h3><p>Sua presença foi salva. Vai ser muito especial celebrar este dia juntos.</p><button className="outline-button" onClick={() => setSubmitted(false)}>Enviar outra resposta</button></div> : <form onSubmit={handleSubmit}>
+          {submitted ? <div className="success-state"><div className="success-icon"><Check size={28} /></div><p className="small-label">mensagem pronta</p><h3>Que alegria<br /><em>ter você conosco.</em></h3><p>Para concluir sua confirmação, toque em enviar na conversa com a Cláudia no WhatsApp.</p><a className="invitation-confirm" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir confirmação no WhatsApp</a>{formError && <p role="status">{formError}</p>}<button className="outline-button" onClick={() => setSubmitted(false)}>Enviar outra resposta</button></div> : <form onSubmit={handleSubmit}>
             <label>o teu nome<input name="name" placeholder="Como te devemos chamar?" required minLength={2} /></label>
             <label>WhatsApp com DDD<input name="contact" type="tel" inputMode="tel" autoComplete="tel" placeholder="(63) 99999-9999" pattern="[+0-9 ()-]{10,22}" title="Informe seu WhatsApp com DDD, por exemplo: (63) 99999-9999" required /></label>
             <label>quantas pessoas vêm com você?<select name="companions" defaultValue="0"><option value="0">Só eu</option><option value="1">Eu + 1 pessoa</option><option value="2">Eu + 2 pessoas</option><option value="3">Eu + 3 pessoas</option><option value="4">Eu + 4 pessoas</option></select></label>
             <label>uma nota para a família <span className="optional">opcional</span><textarea name="notes" placeholder="Uma mensagem, uma necessidade especial..." rows={3} /></label>
             {formError && <p className="form-error" role="alert">{formError}</p>}
-            <button type="submit" className="submit-button" disabled={submitRsvp.isPending}>{submitRsvp.isPending ? "Salvando..." : "Confirmar presença"}<ArrowUpRight size={17} /></button>
+            <button type="submit" className="submit-button" disabled={submitRsvp.isPending}>{submitRsvp.isPending ? "Salvando..." : "Confirmar pelo WhatsApp"}<ArrowUpRight size={17} /></button>
           </form>}
         </div>
       </section>
