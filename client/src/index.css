@@ -133,3 +133,12 @@ h1 span, h2 em, h3 em { color: var(--sun-dark); font-style: italic; }
 .opening-card > p, .opening-card small { color: #fff5dc; }
 .opening-card button { background: #f4c542; color: #2f2110; }
 @media (min-width: 761px) { .invitation-opening { background: #24180f; }.opening-card > img.opening-background { object-fit: contain; }.opening-card { margin-top: 28svh; } }
+/* Keep the toast artwork unobstructed; put the invitation action below it. */
+.invitation-opening { display: block; padding: 0; min-height: 100svh; background: #24180f; }
+.opening-card { display: flex; flex-direction: column; align-items: center; width: min(100%, 600px); margin: 0 auto; padding: 0 20px 24px; border: 0; background: transparent; box-shadow: none; }
+.opening-card > img.opening-background { position: static; z-index: auto; width: calc(100% + 40px); height: auto; max-height: none; object-fit: contain; margin: 0 -20px 10px; }
+.invitation-opening::after { display: none; }
+.opening-card > p { margin: 8px 0; }
+.opening-card .opening-date { margin: 4px 0 16px; }
+.opening-card button { max-width: 390px; }
+@media (min-width: 761px) { .opening-card { margin: 0 auto; }.opening-card > img.opening-background { width: auto; max-width: calc(100% + 40px); height: min(68svh, 640px); margin: 0 0 10px; } }

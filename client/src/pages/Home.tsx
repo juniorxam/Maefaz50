@@ -129,7 +129,7 @@ export default function Home() {
         <div className="opening-card">
           <img className="opening-background" src="/photos/brinde-50.jpg" alt="Taças douradas celebrando a passagem dos 49 para os 50 anos" fetchPriority="high" />
           <p>Você está convidado</p>
-          <h1>Cláudia faz <em>50!</em></h1>
+          
           <p className="opening-date">25 de dezembro de 2026</p>
           <button type="button" onClick={openInvitation}>Abrir convite 🎵</button>
           <small>Um toque para abrir e ouvir nossa trilha.</small>
@@ -207,6 +207,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
