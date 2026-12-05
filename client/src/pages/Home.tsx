@@ -127,7 +127,7 @@ export default function Home() {
       <audio ref={audioRef} loop preload="metadata" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)}><source src="/audio/what-is-love.mp3" type="audio/mpeg" /></audio>
       {!opened ? <section className="invitation-opening" aria-label="Abrir convite da Cláudia">
         <div className="opening-card">
-          <img src="/photos/mae-25.jpg" alt="Cláudia sorrindo, de chapéu e óculos amarelos junto à água" fetchPriority="high" />
+          <img className="opening-background" src="/photos/brinde-50.jpg" alt="Taças douradas celebrando a passagem dos 49 para os 50 anos" fetchPriority="high" />
           <p>Você está convidado</p>
           <h1>Cláudia faz <em>50!</em></h1>
           <p className="opening-date">25 de dezembro de 2026</p>
@@ -207,6 +207,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
