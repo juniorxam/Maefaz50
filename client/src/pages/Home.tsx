@@ -25,6 +25,10 @@ const familyPhotos = [
   { src: "/photos/mae-11.jpg", alt: "A aniversariante junto ao mar", label: "Mais uma história", className: "photo-wide" },
   { src: "/photos/mae-12.jpg", alt: "A aniversariante num dia de sol", label: "Luz", className: "photo-square" },
   { src: "/photos/mae-13.jpg", alt: "A aniversariante a sorrir ao ar livre", label: "Até aqui", className: "photo-tall" },
+  { src: "/photos/mae-14.jpg", alt: "Cláudia sorrindo com blusa estampada e pingente", label: "Alegria de viver", className: "photo-tall" },
+  { src: "/photos/mae-15.jpg", alt: "Retrato de Cláudia sorrindo com colar dourado", label: "Meu melhor sorriso", className: "photo-tall" },
+  { src: "/photos/mae-16.jpg", alt: "Cláudia de chapéu na praia", label: "Sol e boas memórias", className: "photo-tall" },
+  { src: "/photos/mae-17.jpg", alt: "Cláudia acompanhada em um passeio ao ar livre", label: "Juntas, com amor", className: "photo-tall" },
 ];
 
 export default function Home() {
@@ -98,7 +102,7 @@ export default function Home() {
       <section className="memories-section section-wrap" id="memorias">
         <div className="section-heading"><div><div className="section-kicker">02 <span /> memórias</div><h2>Pequenos momentos,<br /><em>grandes histórias.</em></h2></div><p className="temporary-note">Algumas das minhas memórias<br />para celebrar este dia com você.</p></div>
         <div className="memory-grid">
-          {familyPhotos.map((photo) => <figure className={`memory-card ${photo.className}`} key={photo.src}><img src={photo.src} alt={photo.alt} /><figcaption>{photo.label} <span>✦</span></figcaption></figure>)}
+          {familyPhotos.map((photo) => <figure className={`memory-card ${photo.className}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /><figcaption>{photo.label} <span>✦</span></figcaption></figure>)}
         </div>
       </section>
 
@@ -130,3 +134,4 @@ export default function Home() {
     </main>
   );
 }
+
