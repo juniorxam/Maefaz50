@@ -114,7 +114,7 @@ export default function Home() {
         </div>
         <div className="hero-art reveal-up delay-1">
           <div className="hero-photo-wrap">
-            <img className="hero-photo" src="/photos/mae-02.jpg" alt="A aniversariante a sorrir com a sua blusa amarela" />
+            <img className="hero-photo" src="/photos/mae-25.jpg" alt="Cláudia sorrindo na água, de chapéu e óculos amarelos, segurando uma taça azul" />
             <div className="hero-stamp"><span>25</span><small>dez.</small><b>2026</b></div>
           </div>
           <div className="hero-note"><Sparkles size={15} /> a nossa estrela</div>
@@ -163,4 +163,6 @@ export default function Home() {
     </main>
   );
 }
+
+
 
