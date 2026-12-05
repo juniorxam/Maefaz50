@@ -121,3 +121,6 @@ h1 span, h2 em, h3 em { color: var(--sun-dark); font-style: italic; }
 .opening-card button { display: block; width: 100%; border: 0; background: var(--sun); color: var(--ink); min-height: 50px; font-size: 18px; font-weight: 600; padding: 12px; }
 .opening-card button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .opening-card small { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 2px; }
+/* Highlight the birthday age on both invitation screens. */
+.opening-card h1 em, .invitation-copy h1 em { display: block; font-size: clamp(112px, 27vw, 168px); line-height: .9; margin: 10px 0 6px; letter-spacing: -.06em; }
+@media (min-width: 761px) { .invitation-copy h1 em { font-size: 160px; } }
