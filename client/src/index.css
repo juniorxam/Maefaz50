@@ -112,3 +112,12 @@ h1 span, h2 em, h3 em { color: var(--sun-dark); font-style: italic; }
  .invitation-portrait { padding: 4px; }
  .invitation-portrait img { height: auto; max-height: none; width: 100%; }
 }
+.invitation-opening { min-height: 100svh; display: grid; place-items: center; padding: 20px; background: var(--cream); }
+.opening-card { width: min(100%, 390px); padding: 14px; border: 1px solid var(--line); background: var(--paper); text-align: center; }
+.opening-card > img { display: block; width: 100%; height: min(49svh, 420px); object-fit: contain; background: var(--sun); }
+.opening-card > p { margin: 14px 0 8px; font-size: 16px; }
+.opening-card h1 { font-size: clamp(38px, 8vw, 52px); line-height: 1.05; }.opening-card h1 em { color: var(--sun-dark); }
+.opening-card .opening-date { font-size: 14px; margin: 12px 0 16px; }
+.opening-card button { display: block; width: 100%; border: 0; background: var(--sun); color: var(--ink); min-height: 50px; font-size: 18px; font-weight: 600; padding: 12px; }
+.opening-card button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.opening-card small { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 2px; }

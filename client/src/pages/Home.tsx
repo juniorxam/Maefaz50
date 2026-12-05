@@ -66,10 +66,14 @@ export default function Home() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicError, setMusicError] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => { audioRef.current?.play().catch(() => {}); }, 3000);
-    return () => window.clearTimeout(timer);
-  }, []);
+  const [opened, setOpened] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (opened) { window.scrollTo(0, 0); headingRef.current?.focus({ preventScroll: true }); } }, [opened]);
+  const openInvitation = () => {
+    const playback = audioRef.current?.play();
+    playback?.catch(() => setMusicError(true));
+    setOpened(true);
+  };
   const toggleMusic = async () => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -103,6 +107,16 @@ export default function Home() {
   return (
     <main className="site-shell">
       <audio ref={audioRef} loop preload="metadata" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)}><source src="/audio/what-is-love.mp3" type="audio/mpeg" /></audio>
+      {!opened ? <section className="invitation-opening" aria-label="Abrir convite da Cláudia">
+        <div className="opening-card">
+          <img src="/photos/mae-25.jpg" alt="Cláudia sorrindo, de chapéu e óculos amarelos junto à água" fetchPriority="high" />
+          <p>Você está convidado</p>
+          <h1>Cláudia faz <em>50!</em></h1>
+          <p className="opening-date">25 de dezembro de 2026</p>
+          <button type="button" onClick={openInvitation}>Abrir convite 🎵</button>
+          <small>Um toque para abrir e ouvir nossa trilha.</small>
+        </div>
+      </section> : <>
       <nav className="site-nav" aria-label="Navegação principal">
         <a href="#inicio" className="brand-mark" onClick={() => setMenuOpen(false)}>
           <span className="brand-circle">C.</span>
@@ -124,7 +138,7 @@ export default function Home() {
         <div className="invitation-portrait"><img src="/photos/mae-25.jpg" alt="Cláudia sorrindo na água, de chapéu e óculos amarelos, segurando uma taça azul" fetchPriority="high" /><span>50 voltas ao sol</span></div>
         <div className="invitation-copy">
           <p className="invitation-eyebrow">Você é meu convidado especial</p>
-          <h1>Cláudia faz <em>50!</em></h1>
+          <h1 ref={headingRef} tabIndex={-1}>Cláudia faz <em>50!</em></h1>
           <p className="invitation-welcome">Vamos celebrar a vida juntos!</p>
           <div className="invitation-facts"><div><CalendarDays size={18} /><strong>25 de dezembro de 2026</strong></div><div><Clock3 size={18} /><strong>A partir das 12h</strong></div><div><MapPin size={18} /><p><strong>Na minha casa</strong><span>407 Norte, Alameda 9, Lote 3, QC 01</span></p></div></div>
           <a href="#presenca" className="invitation-confirm">Confirmar minha presença</a>
@@ -171,6 +185,7 @@ export default function Home() {
       </section>
 
       <footer className="site-footer"><div className="footer-mark">C.<span>50</span></div><p>Feito com amor para celebrar<br />uma vida muito bonita.</p><a href="#inicio" aria-label="Voltar ao início"><ArrowUp size={17} /></a></footer>
+      </>}
     </main>
   );
 }
