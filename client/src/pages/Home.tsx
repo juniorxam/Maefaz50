@@ -59,7 +59,8 @@ const familyPhotos = [
   { src: "/photos/mae-44.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
   { src: "/photos/mae-45.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
   { src: "/photos/mae-46.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
-  { src: "/photos/mae-47.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },
+  { src: "/photos/mae-47.jpg", alt: "Memória de Cláudia com pessoas queridas e momentos especiais", label: "Memórias cheias de carinho", className: "photo-tall" },  { src: "/photos/mae-48.jpg", alt: "Cláudia de vestido verde entre dois homens de terno em uma celebração", label: "Um dia especial", className: "photo-tall" },
+  { src: "/photos/mae-49.jpg", alt: "Cláudia reunida com a família em frente a uma parede de madeira", label: "Juntos é mais bonito", className: "photo-tall" },
 ];
 
 export default function Home() {
@@ -189,6 +190,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
