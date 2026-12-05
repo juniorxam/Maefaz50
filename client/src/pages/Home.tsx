@@ -89,6 +89,13 @@ export default function Home() {
 
   return (
     <main className="site-shell">
+      <aside className="invitation-music" aria-label="Música do convite">
+        <label htmlFor="invitation-audio">Nossa trilha · What Is Love</label>
+        <audio id="invitation-audio" controls loop preload="none" aria-label="Tocar What Is Love, de Haddaway">
+          <source src="/audio/what-is-love.mp3" type="audio/mpeg" />
+          Seu navegador não oferece reprodução de áudio.
+        </audio>
+      </aside>
       <nav className="site-nav" aria-label="Navegação principal">
         <a href="#inicio" className="brand-mark" onClick={() => setMenuOpen(false)}>
           <span className="brand-circle">C.</span>
@@ -163,6 +170,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
