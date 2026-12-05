@@ -24,7 +24,7 @@ export const appRouter = router({
       .input(
         z.object({
           name: z.string().trim().min(2).max(160),
-          contact: z.string().trim().min(3).max(160),
+          contact: z.string().trim().regex(/^[+0-9 ()-]+$/, "Informe apenas seu WhatsApp com DDD").refine(value => { const digits = value.replace(/\D/g, ""); return digits.length >= 10 && digits.length <= 15; }, "Informe um WhatsApp válido com DDD"),
           companions: z.number().int().min(0).max(10),
           notes: z.string().trim().max(1000).optional(),
         }),
@@ -53,3 +53,4 @@ export const appRouter = router({
 });
 
 export type AppRouter = typeof appRouter;
+

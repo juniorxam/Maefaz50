@@ -161,7 +161,7 @@ export default function Home() {
         <div className="rsvp-form-card">
           {submitted ? <div className="success-state"><div className="success-icon"><Check size={28} /></div><p className="small-label">está confirmado</p><h3>Que alegria<br /><em>ter você conosco.</em></h3><p>Sua presença foi salva. Vai ser muito especial celebrar este dia juntos.</p><button className="outline-button" onClick={() => setSubmitted(false)}>Enviar outra resposta</button></div> : <form onSubmit={handleSubmit}>
             <label>o teu nome<input name="name" placeholder="Como te devemos chamar?" required minLength={2} /></label>
-            <label>contato<input name="contact" placeholder="Celular ou e-mail" required /></label>
+            <label>WhatsApp com DDD<input name="contact" type="tel" inputMode="tel" autoComplete="tel" placeholder="(63) 99999-9999" pattern="[+0-9 ()-]{10,22}" title="Informe seu WhatsApp com DDD, por exemplo: (63) 99999-9999" required /></label>
             <label>quantas pessoas vêm com você?<select name="companions" defaultValue="0"><option value="0">Só eu</option><option value="1">Eu + 1 pessoa</option><option value="2">Eu + 2 pessoas</option><option value="3">Eu + 3 pessoas</option><option value="4">Eu + 4 pessoas</option></select></label>
             <label>uma nota para a família <span className="optional">opcional</span><textarea name="notes" placeholder="Uma mensagem, uma necessidade especial..." rows={3} /></label>
             {formError && <p className="form-error" role="alert">{formError}</p>}
@@ -174,6 +174,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
